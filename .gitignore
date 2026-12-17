@@ -1,0 +1,34 @@
+# secrets
+.env
+*.key
+*.pem
+*.pfx
+id_*
+secrets/
+# large or licensed files
+*.iso
+*.vhdx
+*.avhdx
+# runtime data
+nexus-data/
+staging/
+*.db
+recordings/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Lab runtime: real people, tokens, databases, signing keys, notices
+response/people.toml
+respond/
+outbox/
+*.sqlite
+*.sqlite3
+vetting_key
+token.txt
+_netrc
+.netrc
+*.zip

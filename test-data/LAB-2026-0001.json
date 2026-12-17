@@ -1,0 +1,26 @@
+{
+  "id": "LAB-2026-0001",
+  "modified": "2026-12-01T00:00:00Z",
+  "summary": "Lab example flaw",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "lab-vuln"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.0.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

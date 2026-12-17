@@ -1,0 +1,9 @@
+# The rules the vetting checks apply. Change only through a reviewed commit.
+# Bump policy_version whenever a rule changes: receipts record which version judged them.
+policy_version = 1
+
+# A package newer than this is held, so the world has time to report problems with it.
+min_age_days = 14
+
+# Licenses we accept without a person looking. Anything else, or unknown, goes to review.
+allowed_licenses = ["MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "ISC", "PSF-2.0"]

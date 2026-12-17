@@ -1,0 +1,20 @@
+# Copy to ~/respond/people.toml on SERVER VM and edit. Keys under [users.X] are the account names as they
+# appear on screen (brock, rick, ...). "manager" names another [users.*] entry, or "" for none.
+# Contains names and email addresses only. No passwords. A real organisation reads this from its directory.
+[roles]
+security_manager = { name = "Security Manager", email = "security@lab.internal" }
+
+[users.brock]
+name = "Brock"
+email = "brock@lab.internal"
+manager = "morgan"
+
+[users.rick]
+name = "Rick"
+email = "rick@lab.internal"
+manager = "morgan"
+
+[users.morgan]
+name = "Morgan"
+email = "morgan@lab.internal"
+manager = ""

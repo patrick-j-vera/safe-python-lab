@@ -1,0 +1,35 @@
+# Packages that must never be approved. Change only through a reviewed commit.
+# Leave "versions" out to deny every version.
+
+[[deny]]
+name = "uv"
+reason = "Unsupported installer: pip only"
+
+[[deny]]
+name = "poetry"
+reason = "Unsupported installer: pip only"
+
+[[deny]]
+name = "pipenv"
+reason = "Unsupported installer: pip only"
+
+[[deny]]
+name = "pdm"
+reason = "Unsupported installer: pip only"
+
+[[deny]]
+name = "pipx"
+reason = "Unsupported installer: pip only"
+
+[[deny]]
+name = "hatch"
+reason = "Unsupported installer: pip only"
+
+[[deny]]
+name = "conda"
+reason = "Unsupported installer: pip only"
+
+[[deny]]
+name = "lab-vuln"
+versions = "<2.0"
+reason = "Lab example: known flaw fixed in 2.0"

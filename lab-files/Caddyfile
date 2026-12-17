@@ -1,0 +1,10 @@
+packages.lab.internal {
+    tls internal
+    handle /collect/* {
+        uri strip_prefix /collect
+        reverse_proxy collector:8090
+    }
+    handle {
+        reverse_proxy nexus:8081
+    }
+}

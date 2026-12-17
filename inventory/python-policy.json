@@ -1,0 +1,6 @@
+{
+  "_comment": "Python version policy read by the collector at query time. Edit on SERVER VM, no restart needed. Dates come from https://devguide.python.org/versions/ (check it again before relying on this). 'minimum' is the lowest patch release you accept per line: set it from the release notes on python.org after each security release. approved_lines lists the lines the lab supports.",
+  "approved_lines": ["3.13"],
+  "minimum": { "3.13": "3.13.0" },
+  "end_of_life": { "3.9": "2025-10-31", "3.10": "2026-10-01", "3.11": "2027-10-31", "3.12": "2028-10-31", "3.13": "2029-10-31" }
+}
