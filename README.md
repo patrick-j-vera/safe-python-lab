@@ -6,7 +6,7 @@
 
 This repository is a working home-built model of a controlled software supply chain: a reviewed route for packages to reach employees, and a way to find and fix them later if one turns out to be dangerous. Everything runs on one Windows PC with free software. Each piece mirrors a control an enterprise would run, so the lab can be shown to a decision-maker on paper and demonstrated on a screen.
 
-> **Status (2026-12-17):** the lab is built and tested through guide 8. Every test and its result is in the [test register](docs/tests.md). Audit records, recordings and packaged executables (guides 9 to 11) are designs. What the lab does **not** stop is written down in [known gaps](docs/known-gaps.md).
+> **Status (2026-12-17):** the lab is built and tested through guide 8 (two response tests, 8-4 and 8-5, are so far unit-tested only). Every test and its result is in the [test register](docs/tests.md). Audit records, recordings and packaged executables (guides 9 to 11) are designs. What the lab does **not** stop is written down in [known gaps](docs/known-gaps.md).
 
 ---
 
@@ -170,23 +170,23 @@ Plain-words versions of every row, and what changes at scale: [How it fits toget
 
 ## Scenarios: what happens if...
 
-This is the quickest way to see what the system does. Each scenario shows the route on the diagram, who decides at every step, what you can expect to see, which tests prove it, and which parts are still honest gaps. As the project reaches completion, the scenario list will grow
+This is the quickest way to see what the system does. Each scenario shows the route on the diagram, who decides at every step, what you can expect to see, which tests prove it, and which parts are still honest gaps.
 
-| Scenario                                                                                       | The question it answers                                                                                                                                               | Pain | Status                                  |
-| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | --------------------------------------- |
-| [**1. Seeding the repository**](scenarios/1-seeding-the-repository.md)                         | _How do we know a package is safe?_ Known flaws (CVEs), the age gate, the licence gate, behaviour checks, firewall products, and whether a vendor takes the risk away | 1, 3 | Run                                     |
-| [**2. An employee needs a package**](scenarios/2-requesting-a-package.md)                      | _What happens when it is approved, when it is refused, and when it arrives embedded in a program?_                                                                    | 1, 3 | Routes A and B run; route C is a design |
-| [**3. Something we approved is no longer safe**](scenarios/3-when-something-becomes-unsafe.md) | _Who has it, how do we tell them, how do we escalate, and how do we know it was fixed?_ Packages and Python versions                                                  | 2    | Run                                     |
+| Scenario                                                                                       | The question it answers                                                                                                                                               | Pain | Status                                                                        |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------- |
+| [**1. Seeding the repository**](scenarios/1-seeding-the-repository.md)                         | _How do we know a package is safe?_ Known flaws (CVEs), the age gate, the licence gate, behaviour checks, firewall products, and whether a vendor takes the risk away | 1, 3 | Run                                                                           |
+| [**2. An employee needs a package**](scenarios/2-requesting-a-package.md)                      | _What happens when it is approved, when it is refused, and when it arrives embedded in a program?_                                                                    | 1, 3 | Routes A and B run; route C is a design                                       |
+| [**3. Something we approved is no longer safe**](scenarios/3-when-something-becomes-unsafe.md) | _Who has it, how do we tell them, how do we escalate, and how do we know it was fixed?_ Packages and Python versions                                                  | 2    | Run to test 8-3; the malicious path and the 72-hour step are unit-tested only |
 
 ---
 
 ## What has been proven, and what has not
 
-The [test register](docs/tests.md) lists 86 numbered rows: over 60 recorded as passed on the lab, a handful recorded as known gaps or partial results, and the rest not yet run. The code has 79 further automated tests (46 for the inventory collector, 33 for the response tool).
+The [test register](docs/tests.md) lists 86 numbered rows: over 60 recorded as passed on the lab, a handful recorded as known gaps or partial results, and the rest not yet run. The code has 80 further automated tests (46 for the inventory collector, 34 for the response tool).
 
 Examples of what is proven: a vulnerable version is refused while the fixed one is approved; a user outside the allowed group is refused; a silent computer shows as **missing**, not clean; a package installed outside a virtual environment is flagged; a recall stops new installs while the inventory still names every holder; people who already fixed a problem are not chased.
 
-**Honest limits.** A user with full control of her own laptop can override pip settings, install her own Python, or keep a password in a plain-text file. The lab answers with the network, with detection, and with the production controls listed in [known gaps](docs/known-gaps.md) rather than pretending a setting is a lock.
+**Honest limits.** A user with full control of their own laptop can override pip settings, install their own Python, or keep a password in a plain-text file. The lab answers with the network, with detection, and with the production controls listed in [known gaps](docs/known-gaps.md) rather than pretending a setting is a lock.
 
 ---
 
@@ -194,20 +194,20 @@ Examples of what is proven: a vulnerable version is refused while the fixed one 
 
 Start with [the map](docs/00-start-here.md), then work through the guides in order. Each step says what it does, why, how to check it, and the alternatives considered. Every command says which machine it runs on (**YOUR PC**, **LAPTOP VM** or **SERVER VM**). A guide marked _Run_ was done on a real lab, and the test register records what was seen, so you can compare your result with a real one.
 
-| #     | Guide                                                                                                                    | Status                           |
-| ----- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
-| 0     | [Start here](docs/00-start-here.md), [concepts](docs/00-concepts.md), [how it fits together](docs/enterprise-mapping.md) | Reading                          |
-| 1     | [Host and VMs](docs/01-host-and-vms.md)                                                                                  | Run                              |
-| 2     | [Domain](docs/02-domain.md)                                                                                              | Run                              |
-| 3     | [Repository](docs/03-repository.md)                                                                                      | Run                              |
-| 4, 4b | [Vetting](docs/04-vetting.md), [prove the gate refuses](docs/04b-prove-the-gate.md)                                      | Run                              |
-| 5     | [Python and VS Code](docs/05-runtime-and-vscode.md)                                                                      | Run                              |
-| 6     | [Laptop configuration](docs/06-endpoint-config.md)                                                                       | Run                              |
-| 7     | [Inventory](docs/07-inventory.md)                                                                                        | Run, including Python versions   |
-| 8     | [Response](docs/08-response.md)                                                                                          | Built; 8-1 to 8-3 run on the lab |
-| 9     | [Audit](docs/09-audit.md)                                                                                                | Design                           |
-| 10    | [Recordings](docs/10-recordings.md)                                                                                      | Design                           |
-| 11    | [Packaged executables](docs/11-packaged-executables.md)                                                                  | Design                           |
+| #     | Guide                                                                                                                    | Status                                                         |
+| ----- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| 0     | [Start here](docs/00-start-here.md), [concepts](docs/00-concepts.md), [how it fits together](docs/enterprise-mapping.md) | Reading                                                        |
+| 1     | [Host and VMs](docs/01-host-and-vms.md)                                                                                  | Run                                                            |
+| 2     | [Domain](docs/02-domain.md)                                                                                              | Run                                                            |
+| 3     | [Repository](docs/03-repository.md)                                                                                      | Run                                                            |
+| 4, 4b | [Vetting](docs/04-vetting.md), [prove the gate refuses](docs/04b-prove-the-gate.md)                                      | Run                                                            |
+| 5     | [Python and VS Code](docs/05-runtime-and-vscode.md)                                                                      | Run                                                            |
+| 6     | [Laptop configuration](docs/06-endpoint-config.md)                                                                       | Run                                                            |
+| 7     | [Inventory](docs/07-inventory.md)                                                                                        | Run, including Python versions                                 |
+| 8     | [Response](docs/08-response.md)                                                                                          | Built; 8-1 to 8-3 run on the lab, 8-4 and 8-5 unit-tested only |
+| 9     | [Audit](docs/09-audit.md)                                                                                                | Design                                                         |
+| 10    | [Recordings](docs/10-recordings.md)                                                                                      | Design                                                         |
+| 11    | [Packaged executables](docs/11-packaged-executables.md)                                                                  | Design                                                         |
 
 Stuck? [Troubleshooting](docs/troubleshooting.md) and [error codes](docs/error-codes.md). Why each choice was made: [decisions](docs/decisions.md).
 

@@ -6,7 +6,7 @@ Read [the map](00-start-here.md) first. Then skim this, and come back when a gui
 ```
 public index (anyone can publish)  ->  pip  ->  your laptop, running as you
 ```
-`pip install` downloads code and you then run it. It can do anything you can do: read your files, use your network drives, send data out. The lab puts two controls around that path: **check what comes in**, and **know where it went**.
+`pip install` downloads code and you then run it. It can do anything you can do: read your files, use your network drives, send data out. The lab answers three problems around that path (what is safe, who has what, and how to stop shortcuts) with four questions: **who** is asking, **what** may they get, **how** do we stop shortcuts, and **where** did it end up. The [README](../README.md#the-approach-four-questions) has the table; the [map](00-start-here.md) shows which guide builds which.
 
 ## Python packaging
 

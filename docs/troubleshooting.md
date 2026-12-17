@@ -57,6 +57,18 @@ Fix the **first** `FAIL` and run it again. Later failures often come from the fi
 | "Failed to resolve host: fake-pypi" | That container is not running | `docker compose ps -a`, then its logs |
 | "host resolves to private/local IP" | Nexus SSRF protection blocks private addresses | Allow only that host. See guide 3, step 8b ("Allow the domain controller"). The allow list is replaced, not added to, each time it is set, so always list every host: `fake-pypi` and `dc1.lab.internal` |
 
+## Inventory and response
+| Symptom | Cause and fix |
+|---|---|
+| `inv who-has` is empty after an install | The sender runs every 15 minutes. Wait for the next scan, or run the scheduled task `LabInventory` by hand (guide 7, step 6). If it stays empty, check `inv stale` for the computer |
+| A new user's `pip install` asks for a password again | Each user needs their **own** `_netrc` (guide 6). The file lives in the user's profile, so it is not shared |
+| `Activate.ps1 cannot be loaded because running scripts is disabled` | PowerShell's execution policy. As that user: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`, or skip activation and call `.venv\Scripts\python.exe` directly |
+| `inv pythons` lists a `python.exe` with a version like `25.x` | That is the Python install manager, recorded as its own `manager` type and not judged against the version policy. If it shows as `interpreter`, the server has an old `collector.py` |
+| The recall test passed but the package is still downloadable | A delete that did not take. Check with an independent request: the user's `pypi-virtual` page must return `404`. Re-publishing the same version later gives `409` (guide 8, 8-1) |
+| A notice's acknowledgement code is refused | Copy it exactly from that person's notice file. Codes are plain hex and single-use per person and case |
+| `respond.py` says a holder is `open` after they fixed it | The next scan has not run yet, or the venv copy remains. `inv who-has <package>` shows what the scan sees. A claim never closes a case |
+| Copied the new zip but the server still behaves as before | Re-copy the whole `safe-python-lab` folder to the server and unzip with overwrite (`unzip -o`), then copy `collector.py` into `~/lab/inventory/` and restart the collector (guide 8, step 1) |
+
 ## When asking for help
 Send the exact command, the exact message and which machine you were on. Never send a password.
 

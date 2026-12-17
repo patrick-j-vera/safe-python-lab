@@ -18,7 +18,7 @@ A strong design has a preventive control for what matters most and a detective c
 **What we found (test 7-1, 2026-12-16).** A standard user can switch the rule off for one command, without any special rights:
 ```powershell
 $env:PIP_REQUIRE_VIRTUALENV = "false"          # this window only
-python -m pip install --user lab-good           # installs into her own profile folder
+python -m pip install --user lab-good           # installs into their own profile folder
 ```
 **Why it works.** pip reads its settings from several places and the person running the command wins every conflict, strongest first:
 
@@ -82,9 +82,11 @@ python -m pip install requests --index-url https://pypi.org/simple
 
 ---
 
-## Gap 3: a standard user can install her own Python (test 5-7)
+## Gap 3: a standard user can install their own Python (test 5-7)
 
-The Python install manager (`py`) does not need administrator rights. A user can install a second, unapproved Python in her profile. Our rules about `pip.ini` apply to *any* Python on the machine, but a user's own copy has no venv rule problem of its own.
+The Python install manager (`py`) does not need administrator rights. A user can install a second, unapproved Python in their profile. Our rules about `pip.ini` apply to *any* Python on the machine, but a user's own copy has no venv rule problem of its own.
+
+**Where Python itself comes from.** The lab fetches the approved Python once with the install manager and IT installs it ([guide 5](05-runtime-and-vscode.md)). Approved Python builds are not yet held in the repository or vetted like packages, so nothing stops a user reaching python.org except the network cut-off (Gap 2) and, in production, run control. Hosting vetted Python builds is a proposed design, recorded in [decisions](decisions.md).
 
 **Control in a real organisation:** application control (only the approved interpreter path may run) plus the network cut-off. Lab guide 11 covers the packaged-executable side. **Detective:** the sender reports any `site-packages` folder it finds, so a second Python's packages show as `global` or `other`. It also reports every `python.exe` it finds, with its version, so an unapproved or end-of-life interpreter shows in `inv flagged` ([guide 7, Step 10](07-inventory.md)).
 
@@ -120,10 +122,12 @@ The token proves the report came from the enrolled sender. It does not prove the
 
 ## Summary
 
-| Gap | Severity in the lab | What stops it today | What a real company adds |
-|---|---|---|---|
-| 1 Venv rule can be overridden | Low | **Detected** (`inv flagged`, test 7-10) | App control, managed environments, compliance gating |
-| 2 Index can be overridden | Medium if the network were open | **Network cut-off** (stronger test planned) | Firewall allow list, proxy |
-| 3 Own Python | Medium | Network, detection | App control |
-| 4 Password in `_netrc` | Medium | None in the lab; file permissions only | Keyring or domain sign-in |
-| 5, 6 Reports can lie | Medium | Two sources, silence shown, per-computer tokens | Hardware-bound certificates, network logs |
+The "Piece" column uses the numbers from the [README key](../README.md#key-to-the-numbers). Gap 3 is also the reason piece 10 (run control) is marked as not built.
+
+| Gap | Piece | Severity in the lab | What stops it today | What a real company adds |
+|---|---|---|---|---|
+| 1 Venv rule can be overridden | 8 Laptop settings | Low | **Detected** (`inv flagged`, test 7-10) | App control, managed environments, compliance gating |
+| 2 Index can be overridden | 9 Network control | Medium if the network were open | **Network cut-off** (stronger test planned) | Firewall allow list, proxy |
+| 3 Own Python | 10 Run control | Medium | Network, detection | App control |
+| 4 Password in `_netrc` | 8 Laptop settings | Medium | None in the lab; file permissions only | Keyring or domain sign-in |
+| 5, 6 Reports can lie | 11 Inventory | Medium | Two sources, silence shown, per-computer tokens | Hardware-bound certificates, network logs |

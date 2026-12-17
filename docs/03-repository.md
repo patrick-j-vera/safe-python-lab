@@ -2,6 +2,8 @@
 
 **Status:** Run on the lab. Containers, Nexus, the three repositories, LDAP sign-in with Samba groups and the vetting login all work (3-1 to 3-3 passed). Attribution is confirmed; the Base URL setting, reboot survival (3-5) and `check-server.sh 3` (3-6) were not recorded as run.
 
+**On the map:** pieces 3 (a fake public index), 4 (Quarantine) and 6 (Approved repository). Question: WHAT. Pain 1.
+
 ## Where this fits
 ```
 1 VMs -> 2 Domain -> [3 Repository] -> 4 Vetting -> 5-6 Laptop -> 7-9 Follow-up

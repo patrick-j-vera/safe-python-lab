@@ -1,5 +1,9 @@
 # 10. Recordings
 
+**Status:** Design. Nothing recorded yet.
+
+**On the map:** not a piece of the system: it demonstrates the pieces. Each recording is one of the [scenarios](../scenarios/1-seeding-the-repository.md) filmed. The screenshot checklists at the bottom of each scenario are the shot list.
+
 ## Why record
 A recording shows leadership the workflow without a live demo that can fail, and proves the lab did what you say on that day.
 
@@ -24,16 +28,16 @@ A recording shows leadership the workflow without a live demo that can fail, and
 
 ## The set
 
-| # | Recording | Audience takeaway |
-|---|---|---|
-| 1 | Seeding a package, request to receipt | "Safe" has a definition |
-| 2 | Request: already available | Getting Python is easy |
-| 3 | Request: rejected as unsafe | The gate works, with a reason |
-| 4 | Request: never seen before | New packages have a path |
-| 5 | Sunsetting a version | Retirement is planned |
-| 6 | Targeted notice and escalation | Only affected people hear about it |
-| 7 | Auditor trace | We can prove what happened |
-| 8 | A shared `.exe` turns out to be vulnerable | Hidden copies can still be found |
+| # | Recording | Audience takeaway | Scenario |
+|---|---|---|---|
+| 1 | Seeding a package, request to receipt | "Safe" has a definition | [1](../scenarios/1-seeding-the-repository.md) |
+| 2 | Request: already available | Getting Python is easy | [2, route A](../scenarios/2-requesting-a-package.md) |
+| 3 | Request: rejected as unsafe | The gate works, with a reason | [2, route B](../scenarios/2-requesting-a-package.md) |
+| 4 | Request: never seen before | New packages have a path | [2, fourth case](../scenarios/2-requesting-a-package.md), then [1](../scenarios/1-seeding-the-repository.md) |
+| 5 | Sunsetting a version | Retirement is planned. The lab has the policy and the Python-version tracking, but no automated sunset, so show the policy and the flagged version | [3, Python versions](../scenarios/3-when-something-becomes-unsafe.md) |
+| 6 | Targeted notice and escalation | Only affected people hear about it | [3](../scenarios/3-when-something-becomes-unsafe.md) |
+| 7 | Auditor trace | We can prove what happened | [3, how everything is tracked](../scenarios/3-when-something-becomes-unsafe.md) (needs guide 9) |
+| 8 | A shared `.exe` turns out to be vulnerable | Hidden copies can still be found | [2, route C](../scenarios/2-requesting-a-package.md) (needs guide 11) |
 
 ## Shape of each
 Keep it to three to five minutes: state the problem, show the action, end with what a manager should conclude. Show a failure being caught, not only success.

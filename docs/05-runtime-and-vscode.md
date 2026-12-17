@@ -1,6 +1,8 @@
 # 5. Managed Python and VS Code
 
-**Status:** Run on the lab. 5-1 to 5-6 passed. 5-7 is recorded as a known gap: a standard user can install her own Python (see [known gaps](known-gaps.md), Gap 3).
+**Status:** Run on the lab. 5-1 to 5-6 passed. 5-7 is recorded as a known gap: a standard user can install their own Python (see [known gaps](known-gaps.md), Gap 3).
+
+**On the map:** piece 8 (Laptop settings), with piece 2 delivering the rules. Question: HOW. Pain 3.
 
 ## Where this fits
 ```

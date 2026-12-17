@@ -2,6 +2,8 @@
 
 **Status:** Built and run on the lab. Tests 7-1 to 7-13 passed (7-3 with two ordinary users `brock` and `alex`); 7-14 not run. Python-version tracking (Step 10) is included. Steps 8 and 9 (history reports; department and manager) are written but not built.
 
+**On the map:** piece 11 (Inventory). Question: WHERE. Pain 2 and 3. See [Scenario 3](../scenarios/3-when-something-becomes-unsafe.md).
+
 ## Where this fits
 ```
 1 VMs -> 2 Domain -> 3 Repository -> 4 Vetting -> 5-6 Laptop -> [7-9 Follow-up]
@@ -350,7 +352,7 @@ Each test below says **what it checks**, **how to run it and on which machine**,
 
 ### 7-14  A silent copy of an old Python is found and attributed
 - **Checks:** a user's own old Python is reported with the user's name and location `other`.
-- **Why:** this is the real-world case (Gap 3): a person installs her own interpreter. It also proves the respond tool can name her.
+- **Why:** this is the real-world case (Gap 3): a person installs their own interpreter. It also proves the respond tool can name them.
 - **Run:** needs an old Python installer, which the lab deliberately does not have. Do it later with a throwaway venv instead: `python -m venv C:\Users\<you>\old-test` on the laptop, then edit that folder's `pyvenv.cfg` version line to `3.10.11` **only on a test copy** (never edit a real one), run the sender, then `inv pythons` and `inv flagged`. Delete the test folder and rescan afterwards.
 - **Expect:** the row with your user name, version `3.10.11`, flagged as end-of-life (as of 2026-10-01) and not approved. After deleting the folder and rescanning, it is gone.
 - **Honest limit:** this tests our reading of `pyvenv.cfg`, not a real old interpreter.

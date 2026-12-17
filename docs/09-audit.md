@@ -2,6 +2,8 @@
 
 **Status:** Not yet built.
 
+**On the map:** piece 13 (Audit records). Question: WHERE. Pain 2. This is the piece the README marks as planned; request logs and signed receipts are what exist today.
+
 ## Where this fits
 ```
 1 VMs -> 2 Domain -> 3 Repository -> 4 Vetting -> 5-6 Laptop -> [7-9 Follow-up]

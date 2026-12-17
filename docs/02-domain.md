@@ -2,6 +2,8 @@
 
 **Status:** Run on the lab. The domain works, the laptop is joined and domain accounts sign in (2-3), and policy delivery to the laptop is proven by the VS Code rule in guide 5 (5-5). Tests 2-1, 2-4 to 2-6 and the literal `Stage0 : ok` line were not recorded as run.
 
+**On the map:** pieces 1 (Identity and groups) and 2 (Policy delivery). Question: WHO. Pain 1 and 3.
+
 ## Where this fits
 ```
 1 VMs -> [2 Domain] -> 3 Repository -> 4 Vetting -> 5-6 Laptop -> 7-9 Follow-up
@@ -266,7 +268,17 @@ Domain lab.internal
  |-- Group:   PyUsers = brock, alex
  |-- OU:      Laptops = WIN11-01   <-- policy is attached here
 ```
-**Why:** later demos need distinct people, with and without permission.
+**Why:** later demos need distinct people, with and without permission, and with managers (guide 8 escalates to them).
+
+| Account | Role in every guide and scenario | In `PyUsers`? | Reports to |
+|---|---|---|---|
+| `brock` | An employee who uses Python | Yes | `morgan` |
+| `alex` | A second employee who uses Python | Yes | `brock` |
+| `rick` | An employee who may log in but is **not** allowed to download packages | No | `brock` |
+| `morgan` | The senior manager: signs exceptions for `brock`, never needs Python | No | nobody |
+| `riley`, `priya` | Spares for extra demos | No | |
+
+`Administrator` is the domain's built-in administrator and is not one of the demo people.
 > **RUN ON: SERVER VM** (`lab-server`, its window or SSH). Linux terminal.
 ```bash
 sudo samba-tool ou create "OU=Laptops,DC=lab,DC=internal"
@@ -331,7 +343,7 @@ Add-Computer -DomainName lab.internal -Credential LAB\Administrator -Restart
 - Kerberos needs clocks within about five minutes of each other. This stops old tickets being replayed.
 - **Check:** after the restart, choose **Other user**, sign in as `LAB\brock`, and run `whoami` (shows `lab\brock`).
 
-`brock` is an ordinary user, not an administrator. If Windows asks for an admin password while she is signed in, give `LAB\Administrator` for that one action.
+`brock` is an ordinary user, not an administrator. If Windows asks for an admin password while they are signed in, give `LAB\Administrator` for that one action.
 
 **To switch users:** Start, your name, **Sign out**, then **Other user**. Use the VM window's Ctrl+Alt+Delete button if asked. For the local account type `.\name`.
 

@@ -60,6 +60,29 @@ A command finishes with a number: `0` means success, anything else means somethi
 | `Failed to connect to LDAP Server` | Wrong name or port, or the server is down | run `ss -tlnp` on the server and look for port `636`, and check the name |
 | Domain user shows `PyUsers` but gets `403` | Group known, role with that exact ID missing | Guide 3, step 8d "Prove the role exists" |
 
+## Inventory reports (guide 7)
+The collector answers each laptop report with a web code. Most are tests passing: the refusal is the control working.
+
+| Code | What the collector said | Meaning | Usual fix |
+|---|---|---|---|
+| `200` | (accepted) | The report was stored | Expected |
+| `400` | `sent_at is in the future` | The laptop's clock is more than a few minutes ahead of the server's | Fix the laptop's time. Expected in test 7-7 |
+| `400` | `body is not JSON` / `items must be a list...` / `location must be one of...` | The report was malformed, or an old sender is talking to a newer server | Copy the newest `collect.ps1` and `collector.py` (guides 7 and 8 are deployed together) |
+| `401` | `unknown or missing token` | The laptop sent no token, or one the server has never issued | Re-enrol the computer (guide 7, step 6: `inv enroll`). An empty token also gives this |
+| `403` | `this token belongs to a different computer` | A token was used to report as another computer | Expected in test 7-6 (impersonation refused) |
+| `403` | `this computer has been revoked` | `inv revoke` retired this computer's token | Enrol it again, with a new token |
+| `409` | `not newer than the last report` | A replayed or backdated report, or the laptop's clock went backwards | Expected in test 7-7. If a real laptop gets it, check its clock |
+
+## Response tool messages (guide 8)
+| Message | Meaning | Fix |
+|---|---|---|
+| `a vulnerable case needs --safe-version` | The notice must say what to install instead | Add `--safe-version`, or use `--class notice` if there is no fix |
+| `Refused: only <person>'s manager (...) can sign an exception` | `--signed-by` is not that person's manager in `people.toml` | Fix `people.toml` if it is wrong. If it is right, the manager must sign |
+| `--until must be in the future` | The exception would already be over | Pick a later end date |
+| `That code does not match a notice sent to this person for this case` | An acknowledgement code was mistyped, or belongs to another person or case | Copy it from the person's own notice file |
+| `That person is not a holder in this case` | Nobody told that person | Check `respond.py show` for who is listed |
+| `None understood: the log format differs` | `check-log` could not read the Nexus request log | Send the first three lines of the log (no passwords are in them) so the pattern can be fixed |
+
 ## Docker and the lab servers
 | Message | Meaning | Fix |
 |---|---|---|

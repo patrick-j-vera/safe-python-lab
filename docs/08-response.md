@@ -1,6 +1,8 @@
 # 8. Response, escalation and sunsetting
 
-**Status:** Built and unit-tested on fixtures (33 tests). Run on the lab: 8-1, 8-2 and 8-3 passed; 8-4 steps were given but the result was not recorded; 8-5 not run. Sunsetting is policy only.
+**Status:** Built and unit-tested on fixtures (34 tests). Run on the lab: 8-1, 8-2 and 8-3 passed; 8-4 steps were given but the result was not recorded; 8-5 not run. Sunsetting is policy only.
+
+**On the map:** piece 12 (Response). Question: WHERE. Pain 2. The story version is [Scenario 3](../scenarios/3-when-something-becomes-unsafe.md).
 
 ## Where this fits
 ```
@@ -141,15 +143,15 @@ It records facts: notice sent, acknowledged, version still present. It does **no
 | 30 days before | No new installs without approval |
 | Day 0 | Retired; records kept read-only |
 
-Remaining use needs a time-limited risk acceptance signed by the branch chief. (Policy only; `respond.py` handles incidents, not sunsets.)
+Remaining use needs a time-limited risk acceptance signed by the department head. (Policy only; `respond.py` handles incidents, not sunsets.)
 
 ## Check it worked
 | Test | Expected | Status |
 |---|---|---|
 | **8-1** Recall | Install fails; inventory still names holder | Passed on lab |
-| **8-2** Three holders, one fixes | Only the others escalate | Unit-tested; run on lab |
-| **8-3** Non-holder | Nothing sent | Unit-tested; run on lab |
-| **8-4** Malicious | Ladder skipped | Unit-tested; run on lab |
-| **8-5** Simulated 72 h | Decision request, marked simulated | Unit-tested; run on lab |
+| **8-2** Three holders, one fixes | Only the others escalate | Unit-tested; passed on the lab |
+| **8-3** Non-holder | Nothing sent | Unit-tested; passed on the lab |
+| **8-4** Malicious | Ladder skipped | Unit-tested; lab steps given, result not recorded |
+| **8-5** Simulated 72 h | Decision request, marked simulated | Unit-tested; not yet run on the lab |
 
 Register: [tests.md](tests.md).

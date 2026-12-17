@@ -2,6 +2,8 @@
 
 **Status:** Run on the lab. 6-1 to 6-6 and 6-8 to 6-11 passed. 6-7 is weak (the whole lab internet was cut, so it only repeats 1-1). 6-12 is a known gap: the repository password sits in plain text in `_netrc`.
 
+**On the map:** pieces 8 (Laptop settings) and 9 (Network control). Question: HOW. Pain 3. The story version is [Scenario 2](../scenarios/2-requesting-a-package.md).
+
 ## Where this fits
 ```
 1 VMs -> 2 Domain -> 3 Repository -> 4 Vetting -> [5-6 Laptop] -> 7-9 Follow-up

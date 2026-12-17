@@ -2,6 +2,8 @@
 
 **Status:** Run by hand on the lab (4-1, 4-2 passed). The decision logic (`vetting/evaluate.py`, `vetting/make_receipt.py`) is tested on sample files; the wrapper `scripts/vet-request.sh` is not yet proven end to end on the lab server. The scheduled vetting job and audit export are not written.
 
+**On the map:** pieces 5 (Vetting) and 7 (Decision record). Question: WHAT. Pain 1. The story version is [Scenario 1](../scenarios/1-seeding-the-repository.md).
+
 ## Where this fits
 ```
 1 VMs -> 2 Domain -> 3 Repository -> [4 Vetting] -> 5-6 Laptop -> 7-9 Follow-up

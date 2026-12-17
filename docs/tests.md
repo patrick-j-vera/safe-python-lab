@@ -75,7 +75,7 @@ Checkpoint after all pass: `04-gate-proven`.
 | 5-4 | The three named extensions install | Allowed set is usable | Passed 2026-12-15 |
 | 5-5 | Any other extension is refused | The restriction is really on | Passed 2026-12-15 |
 | 5-6 | Still refused after policy refresh and reboot | It comes from policy | Passed 2026-12-15 |
-| 5-7 | Record whether a second Python can be installed | Honest gap until guide 11 | Recorded 2026-12-15: as standard user `brock`, the Python install manager ran without admin and installed a second Python in her profile; `py list` shows it. `python` by name still resolves to the approved 3.13 (machine path comes first), but `py` and a full path reach her own copy. Closed by application control (guide 11) and by cutting direct internet access |
+| 5-7 | Record whether a second Python can be installed | Honest gap until guide 11 | Recorded 2026-12-15: as standard user `brock`, the Python install manager ran without admin and installed a second Python in their profile; `py list` shows it. `python` by name still resolves to the approved 3.13 (machine path comes first), but `py` and a full path reach their own copy. Closed by application control (guide 11) and by cutting direct internet access |
 
 ## Guide 6: Laptop configuration
 | ID | Expected | Why | Result |
@@ -117,8 +117,8 @@ Checkpoint after all pass: `04-gate-proven`.
 | 8-1 | Recall: new installs fail, old install found and attributed | Why inventory exists | Passed 2026-12-16 (second attempt; the first was a false pass, see below). After deleting `lab-vuln` 2.0.0 from `pypi-approved`, the user's `pypi-virtual` page for it returned `404`, while `inv who-has lab-vuln --version 2.0.0` still named the holder; after re-publishing, the page returned `200`. The laptop-side pip failure was not separately reported. **First attempt:** recorded as passed on a vague "confirmed"; the version was in fact still listed (and re-publishing gave `409`). A recall is done when an independent check shows the package gone, not when the delete button was pressed |
 | 8-2 | Three holders, one fixes: two escalate | Targeted reminders | Passed 2026-12-16 on the lab (reported by the tester): three-way fixture tests plus a real run with `brock` and `alex`; `brock` fixed it and only `alex` was chased, his notice addressed to his manager |
 | 8-3 | Non-holder receives nothing | Avoid noise | Passed 2026-12-16 on the lab (reported by the tester): people told matched `inv who-has`; nobody else received a notice |
-| 8-4 | Malicious skips the ladder | Speed for malware | Unit-tested (33 fixture tests); lab steps given 2026-12-16 but the result was not reported (not confirmed) |
-| 8-5 | Simulated 72 hours triggers the next step | Demonstrable without waiting | Unit-tested (33 fixture tests); not yet run on the lab |
+| 8-4 | Malicious skips the ladder | Speed for malware | Unit-tested (34 fixture tests); lab steps given 2026-12-16 but the result was not reported (not confirmed) |
+| 8-5 | Simulated 72 hours triggers the next step | Demonstrable without waiting | Unit-tested (34 fixture tests); not yet run on the lab |
 
 ## Guide 9: Audit
 | ID | Expected | Why | Result |
@@ -143,10 +143,10 @@ Do this last. It uses every guide and shows the system working as one thing, whi
 
 1. A user (`brock`) asks for a new package. It is not in the repository. *(guides 4, 6)*
 2. Vet it, approve it, sign the receipt, publish it. *(4, 4b)*
-3. `brock` installs it on the laptop, attributed to her. *(6)*
-4. The inventory shows her copy. *(7)*
-5. Declare it unsafe. Remove it from the approved repository. New installs fail; her copy remains. *(8)*
-6. The system finds her copy, tells her, and escalates after the deadline. *(8)*
+3. `brock` installs it on the laptop, attributed to them. *(6)*
+4. The inventory shows their copy. *(7)*
+5. Declare it unsafe. Remove it from the approved repository. New installs fail; their copy remains. *(8)*
+6. The system finds their copy, tells them, and escalates after the deadline. *(8)*
 7. Every step above is in the ledger, and the ledger verifies. *(9)*
 
 **Expected:** you can answer, from records alone, "who asked, who approved, on what evidence, who had it, when were they told, and has anything been altered?" That is the product.

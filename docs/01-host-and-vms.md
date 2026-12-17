@@ -2,6 +2,8 @@
 
 **Status:** Run on the lab. Tests 1-1 to 1-4 passed (internet cut-off proven, VMs restart, SSH works). Checkpoint `01-installed` taken.
 
+**On the map:** the machines every piece runs on, plus piece 9 (the private network with no internet route). Question: HOW. See [the map](00-start-here.md#5-build-order-and-why-this-order).
+
 ## Where this fits
 ```
 [1 VMs + network] -> 2 Domain -> 3 Repository -> 4 Vetting -> 5-6 Laptop -> 7-9 Follow-up

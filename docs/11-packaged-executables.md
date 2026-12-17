@@ -2,16 +2,18 @@
 
 **Status:** IT build machine chosen. Details proposed. Not yet tested.
 
+**On the map:** piece 10 (Run control), plus the extension of pieces 11 and 12 to programs people share. Question: HOW and WHERE. Pain 3. The story version is [Scenario 2, route C](../scenarios/2-requesting-a-package.md).
+
 ## The scenario
-Priya turns `budget.py` into `budget.exe` and emails it to Morgan. Later, a library inside it is found to be vulnerable. A package query on Morgan's laptop sees nothing, because the libraries are inside the file.
+`alex` (a Python user) turns `budget.py` into `budget.exe` and emails it to `rick`, who is not allowed to download packages and has no Python. Later, a library inside it is found to be vulnerable. A package query on Rick's laptop sees nothing, because the libraries are inside the file.
 
 **PyInstaller**, the usual tool, copies the script, Python itself and every needed library into a program that runs without Python installed.
 
 ```
- priya's script --> IT build machine --> signed budget.exe --> shared by email, chat...
+  alex's script --> IT build machine --> signed budget.exe --> shared by email, chat...
                       records every           |
                       library inside          v
-                                        morgan's laptop: runs only signed files
+                                        rick's laptop: runs only signed files
 
  later: flaw in a library --> look it up in the record --> find every copy by fingerprint
 ```
@@ -36,7 +38,7 @@ Executables are built by IT's build machine, and laptops run only what it signed
 | 5 | **Record** what went in | This is what answers a zero-day |
 | 6 | **Sign** every `.exe`, `.dll` and `.pyd` lacking a trusted signature | Application control can then trust them |
 | 7 | **Register** hashes (after signing), packages, Python version, owner, source fingerprint | Lets you recognize a renamed copy |
-| 8 | **Return** a zip or signed installer | What Priya shares |
+| 8 | **Return** a zip or signed installer | What Alex shares |
 
 A **`.spec` file** is PyInstaller's build recipe, written in Python.
 

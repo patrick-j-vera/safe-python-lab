@@ -2,6 +2,8 @@
 
 **Status:** Parts A to E passed on 2026-12-15 (see the register). Run by hand; the automated wrapper is not yet proven on the lab.
 
+**On the map:** proves pieces 5, 6 and 7 refuse what they should. Question: WHAT. Pain 1. See [Scenario 1](../scenarios/1-seeding-the-repository.md) and [Scenario 2, route B](../scenarios/2-requesting-a-package.md).
+
 ## Where this fits
 ```
 1 VMs -> 2 Domain -> 3 Repository -> 4 Vetting -> [4b Prove the gate] -> 5-6 Laptop -> 7-9 Follow-up
