@@ -1,5 +1,7 @@
 # Safe Python Lab
 
+![alt text](images/image.png)
+
 **How to give an organization the Python it needs, without giving up control of what runs on its computers.**
 
 This repository is a working home-built model of a controlled software supply chain: a reviewed route for packages to reach employees, and a way to find and fix them later if one turns out to be dangerous. Everything runs on one Windows PC with free software. Each piece mirrors a control an enterprise would run, so the lab can be shown to a decision-maker on paper and demonstrated on a screen.
